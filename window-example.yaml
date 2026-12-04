@@ -1,0 +1,44 @@
+# Whole dashboard: just the card, filling its own browser window.
+# Make a new dashboard, open its raw configuration editor and paste this in.
+# Uses kiosk-mode (hides Home Assistant's header and sidebar) and card-mod (keeps the whole card on
+# screen). Both are optional, see "Open it in its own window" in the README.
+kiosk_mode:
+  hide_header: true
+  hide_sidebar: true
+views:
+  - title: CCTV
+    path: cctv
+    type: panel
+    cards:
+      - type: custom:cctv-card
+        # Limits the card's width so the timeline and events strip still fit under the cameras.
+        # Tuned for 5 cameras + NVR panel, columns: 3, events on. See the README to adjust it.
+        card_mod:
+          style: |
+            ha-card { max-width: calc((100vh - 386px) * 16 / 9 + 40px); margin: 0 auto; }
+        nav_buttons: true
+        frigate_url: https://frigate.example.com
+        nvr:
+          coral: sensor.frigate_coral_inference_speed
+          disk: sensor.frigate_storage_usage
+          uptime: sensor.frigate_uptime
+          cpu: sensor.nvr_cpu
+          mem: sensor.nvr_memory
+          mem_pct: sensor.nvr_memory_percent
+        cameras:
+          - entity: camera.doorbell
+            frigate: Doorbell
+            name: Doorbell
+            audio: true
+          - entity: camera.driveway
+            frigate: Driveway
+            name: Driveway
+          - entity: camera.street
+            frigate: Street
+            name: Street
+          - entity: camera.back_door
+            frigate: Back_Door
+            name: Back Door
+          - entity: camera.garden
+            frigate: Garden
+            name: Garden
