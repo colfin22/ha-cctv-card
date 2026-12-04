@@ -85,6 +85,48 @@ leave an empty cell at the bottom. These settings fill the grid with no gaps:
 - On a phone, `columns: 3` works but the small tiles get very small. `columns: 2` is easier to see.
 - A gap isn't a problem, it's just one empty cell at the bottom of the grid.
 
+## Open it in its own window
+
+You can open the card on its own in a browser window, with no tabs, address bar, header or sidebar,
+from a desktop shortcut.
+
+**1. A dashboard with just the card.** Make a new dashboard (it doesn't need to be in the sidebar),
+open its raw configuration editor and paste in [`window-example.yaml`](window-example.yaml). It is one
+`panel` view, so the card fills the window. It uses two optional HACS cards:
+
+- **[kiosk-mode](https://github.com/NemesisRE/kiosk-mode)** hides Home Assistant's header and sidebar.
+  To edit the dashboard later, add `?disable_km` to the address.
+- **[card-mod](https://github.com/thomasloven/lovelace-card-mod)** limits the card's width. The camera
+  tiles are 16:9, so at full width on a wide screen the grid gets taller than the window and the
+  timeline ends up below the bottom edge. Limiting the width keeps the whole card on screen, with
+  empty space at the sides.
+
+Without them it still works: you get the header and sidebar, and you scroll down to the timeline.
+
+**2. A shortcut that opens it as an app window.** Chrome, Edge and Vivaldi (any Chromium browser) can
+open a page with no browser controls. On Windows, make a desktop shortcut with this as the target:
+
+```
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --start-maximized --app=https://your-home-assistant/cctv-window/cctv
+```
+
+Use your own browser's path and your dashboard's address. The window uses your normal browser
+profile, so if you're already logged in to Home Assistant in that browser it opens straight to the
+cameras. Press F11 for full screen. Pick a browser that can play your cameras' codec (see
+[What you need](#what-you-need)).
+
+**Adjusting the width.** The example is tuned for 5 cameras with the NVR panel, `columns: 3` and the
+events strip on:
+
+```css
+ha-card { max-width: calc((100vh - 386px) * 16 / 9 + 40px); margin: 0 auto; }
+```
+
+- `386px` is the room left for the timeline and events strip. Still a scrollbar? Make it bigger.
+  Empty space under the card? Make it smaller. With `events: false` it can be much smaller.
+- `16 / 9` is for a grid as many rows tall as it is columns wide (3 × 3 in the example). For a
+  grid C columns wide and R rows tall, use `16 * C / (9 * R)`.
+
 ## Options
 
 | Option | Default | What it does |
